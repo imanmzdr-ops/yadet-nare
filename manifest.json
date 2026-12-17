@@ -1,0 +1,21 @@
+{
+  "name": "یادت نره — دستیار بلند شدن از میز",
+  "short_name": "یادت نره",
+  "description": "تشخیص هوشمند بلند شدن از میز با سنسور حرکت و چک‌لیست یادآور وسایل",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "fa",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "192x192 512x512 any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
