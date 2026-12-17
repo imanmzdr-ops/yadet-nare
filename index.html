@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="یادت نره">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0b1120">
+  <title>یادت نره — دستیار هوشمند بلند شدن از میز</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-elev: #121c33;
+      --bg-card: #16223d;
+      --bg-soft: rgba(148, 163, 184, 0.09);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --primary: #38bdf8;
+      --primary-strong: #0ea5e9;
+      --primary-glow: rgba(56, 189, 248, 0.28);
+      --accent: #34d399;
+      --accent-glow: rgba(52, 211, 153, 0.28);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --coral: #fb7185;
+      --coral-soft: rgba(251, 113, 133, 0.14);
+      --danger: #f43f5e;
+      --shadow: 0 14px 40px rgba(2, 6, 23, 0.45);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --font: "Vazirmatn", "IRANSansX", "IRANSans", "Segoe UI", Tahoma, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-soft: rgba(15, 23, 42, 0.05);
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --primary: #0284c7;
+      --primary-strong: #0369a1;
+      --primary-glow: rgba(2, 132, 199, 0.2);
+      --accent: #059669;
+      --accent-glow: rgba(5, 150, 105, 0.2);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --coral: #e11d48;
+      --coral-soft: rgba(225, 29, 72, 0.1);
+      --danger: #e11d48;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      direction: rtl;
+      overflow-x: hidden;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      min-height: 100dvh;
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.11), transparent 42%),
+        radial-gradient(circle at 85% 95%, rgba(52, 211, 153, 0.09), transparent 42%);
+    }
+
+    html[data-theme="light"] body {
+      background-image:
+        radial-gradient(circle at 18% 0%, rgba(2, 132, 199, 0.08), transparent 45%),
+        radial-gradient(circle at 85% 95%, rgba(5, 150, 105, 0.07), transparent 45%);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(14px + env(safe-area-inset-top)) 16px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px var(--primary-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.93);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* Snooze Banner */
+    .snooze-banner {
+      margin: 12px 16px 0;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-soft);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .snooze-banner.hidden {
+      display: none;
+    }
+
+    .snooze-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    .snooze-cancel {
+      background: transparent;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--amber);
+      border-radius: 9px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Main Content Views */
+    .main-content {
+      flex: 1;
+      padding: 14px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    /* Profile Chips */
+    .profile-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .profile-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .profile-chip {
+      flex: 1 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .profile-chip.active {
+      background: linear-gradient(135deg, var(--primary-strong), var(--primary));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 18px var(--primary-glow);
+    }
+
+    .profile-count {
+      font-size: 0.72rem;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .profile-chip:not(.active) .profile-count {
+      background: var(--bg-soft);
+      color: var(--text-muted);
+    }
+
+    /* Central Arm Button Stage */
+    .arm-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 20px 16px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      transition: all 0.25s ease;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--text-dim);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .arm-stage.calibrating .status-pill {
+      color: var(--amber);
+      background: var(--amber-soft);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+    .arm-stage.calibrating .status-dot {
+      background: var(--amber);
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.25);
+      animation: pulseDot 0.9s infinite;
+    }
+
+    .arm-stage.armed .status-pill {
+      color: var(--accent);
+      background: rgba(52, 211, 153, 0.13);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+    .arm-stage.armed .status-dot {
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.24);
+      animation: pulseDot 1.6s infinite;
+    }
+
+    .arm-stage.triggered .status-pill {
+      color: var(--coral);
+      background: var(--coral-soft);
+      border-color: rgba(251, 113, 133, 0.4);
+    }
+    .arm-stage.triggered .status-dot {
+      background: var(--coral);
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.2); }
+    }
+
+    .arm-orb-wrap {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+    }
+
+    .arm-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: var(--border);
+      stroke-width: 7;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-dasharray: 565.48;
+      stroke-dashoffset: 565.48;
+      transition: stroke-dashoffset 0.12s linear, stroke 0.25s ease;
+    }
+
+    .arm-stage.calibrating .ring-progress {
+      stroke: var(--amber);
+    }
+
+    .arm-stage.armed .ring-progress {
+      stroke: var(--accent);
+      stroke-dashoffset: 0;
+    }
+
+    .arm-orb-pulse {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .arm-stage.armed .arm-orb-pulse {
+      animation: ripple 2.4s ease-out infinite;
+    }
+
+    @keyframes ripple {
+      0% { transform: scale(0.96); opacity: 0.55; }
+      100% { transform: scale(1.16); opacity: 0; }
+    }
+
+    .arm-btn {
+      width: 158px;
+      height: 158px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, box-shadow 0.3s ease;
+      font-family: inherit;
+      padding: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    html[data-theme="light"] .arm-btn {
+      background: linear-gradient(145deg, #ffffff, #e2e8f0);
+      color: #0f172a;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .arm-btn:active {
+      transform: scale(0.95);
+    }
+
+    .arm-stage.calibrating .arm-btn {
+      background: linear-gradient(145deg, #d97706, #b45309);
+      color: #fff;
+      box-shadow: 0 12px 34px rgba(245, 158, 11, 0.35);
+    }
+
+    .arm-stage.armed .arm-btn {
+      background: linear-gradient(145deg, #10b981, #047857);
+      color: #fff;
+      box-shadow: 0 12px 36px var(--accent-glow);
+    }
+
+    .arm-btn-label {
+      font-size: 1.02rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .arm-btn-sub {
+      font-size: 0.72rem;
+      opacity: 0.85;
+      font-weight: 600;
+    }
+
+    .arm-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      max-width: 300px;
+      margin-bottom: 12px;
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .mini-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .mini-badge.ok {
+      color: var(--accent);
+      border-color: rgba(52, 211, 153, 0.3);
+      background: rgba(52, 211, 153, 0.08);
+    }
+
+    .mini-badge.warn {
+      color: var(--amber);
+      border-color: rgba(251, 191, 36, 0.3);
+      background: var(--amber-soft);
+    }
+
+    /* Live Motion Meter */
+    .meter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+    }
+
+    .meter-value {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .meter-track {
+      position: relative;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.08s linear;
+    }
+
+    .meter-fill.hot {
+      background: linear-gradient(90deg, var(--amber), var(--coral));
+    }
+
+    .meter-threshold {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--amber);
+      box-shadow: 0 0 8px rgba(251, 191, 36, 0.8);
+      right: 45%;
+      transition: right 0.25s ease;
+    }
+
+    .meter-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .window-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .window-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+
+    .window-dot.filled {
+      background: var(--coral);
+      border-color: var(--coral);
+      box-shadow: 0 0 8px rgba(251, 113, 133, 0.65);
+      transform: scale(1.1);
+    }
+
+    /* Sensitivity Segmented Control */
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-soft);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .seg-btn {
+      padding: 9px 6px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-elev);
+      color: var(--primary);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .sens-desc {
+      margin-top: 8px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Quick Action Buttons */
+    .btn-primary, .btn-secondary, .btn-ghost {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary:active, .btn-secondary:active, .btn-ghost:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-strong), var(--primary));
+      color: #fff;
+      box-shadow: 0 8px 20px var(--primary-glow);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      box-shadow: 0 8px 20px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elev);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost {
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    /* Toggle Rows */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toggle-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .toggle-row:first-child {
+      padding-top: 2px;
+    }
+
+    .toggle-label {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toggle-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toggle-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .switch {
+      position: relative;
+      width: 50px;
+      height: 29px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      top: 2.5px;
+      right: 3px;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .switch input:checked + .slider {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(-20px);
+    }
+
+    /* Checklist Management */
+    .add-item-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .add-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .text-input {
+      flex: 1;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .text-input:focus {
+      border-color: var(--primary);
+    }
+
+    .add-options-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .critical-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .critical-toggle-btn.active {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .manage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .manage-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s ease;
+    }
+
+    .manage-item.is-critical {
+      border-color: rgba(251, 191, 36, 0.42);
+      background: linear-gradient(90deg, var(--bg-elev), var(--amber-soft));
+    }
+
+    .manage-item-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .manage-item-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .critical-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      flex-shrink: 0;
+    }
+
+    .manage-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .small-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .small-icon-btn:hover {
+      background: var(--bg-soft);
+      color: var(--text);
+    }
+
+    .small-icon-btn.star-active {
+      color: var(--amber);
+    }
+
+    .small-icon-btn.danger:hover {
+      color: var(--danger);
+      background: var(--coral-soft);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+      background: color-mix(in srgb, var(--bg-elev) 92%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      z-index: 30;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 12px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    /* Full-Screen Checklist Overlay */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--bg) 96%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      overflow-y: auto;
+      padding: calc(18px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom));
+    }
+
+    .overlay.open {
+      display: flex;
+      animation: overlayIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes overlayIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .overlay-inner {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .popup-header {
+      text-align: center;
+      padding-top: 4px;
+    }
+
+    .popup-alert-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      margin: 0 auto 10px;
+      background: linear-gradient(135deg, var(--amber), var(--coral));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 26px rgba(251, 113, 133, 0.35);
+      animation: wiggle 0.7s ease;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-9deg); }
+      40% { transform: rotate(9deg); }
+      60% { transform: rotate(-6deg); }
+      80% { transform: rotate(4deg); }
+    }
+
+    .popup-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .popup-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .popup-progress-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .popup-progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .checklist-items {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .check-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 15px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      text-align: right;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+    }
+
+    .check-card:active {
+      transform: scale(0.985);
+    }
+
+    .check-card.critical:not(.checked) {
+      border-color: rgba(251, 191, 36, 0.55);
+      background: linear-gradient(90deg, var(--bg-card), var(--amber-soft));
+      box-shadow: 0 4px 16px rgba(251, 191, 36, 0.12);
+    }
+
+    .check-card.checked {
+      background: rgba(52, 211, 153, 0.09);
+      border-color: rgba(52, 211, 153, 0.38);
+      opacity: 0.78;
+    }
+
+    .check-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 9px;
+      border: 2px solid var(--text-dim);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+      color: #fff;
+    }
+
+    .check-card.checked .check-box {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .check-label {
+      flex: 1;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .check-card.checked .check-label {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .popup-footer {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding-top: 8px;
+    }
+
+    /* Completion State inside Popup */
+    .done-state {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 36px 16px;
+      gap: 14px;
+      margin: auto 0;
+    }
+
+    .done-state.open {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .done-circle {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #059669, #34d399);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 32px var(--accent-glow);
+    }
+
+    /* Guide Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 470px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
+      box-shadow: var(--shadow);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .guide-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+    }
+
+    .guide-block h3 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary);
+    }
+
+    .guide-block.warn {
+      border-color: rgba(251, 191, 36, 0.38);
+      background: var(--amber-soft);
+    }
+
+    .guide-block.warn h3 {
+      color: var(--amber);
+    }
+
+    .guide-block ol, .guide-block p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      padding-right: 18px;
+    }
+
+    .guide-block p {
+      padding-right: 0;
+    }
+
+    .guide-block li {
+      margin-bottom: 4px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(88px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 32px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-undo {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 3px 9px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 18px 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">یادت نره</div>
+          <span class="brand-sub">تشخیص هوشمند بلند شدن از میز</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="openGuideBtn" class="icon-btn" type="button" title="راهنمای نصب روی گوشی" aria-label="راهنمای نصب روی گوشی">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+            <line x1="12" y1="18" x2="12.01" y2="18"/>
+          </svg>
+        </button>
+        <button id="themeToggleBtn" class="icon-btn" type="button" title="تغییر تم روشن / تاریک" aria-label="تغییر تم">
+          <svg id="themeIconSun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg id="themeIconMoon" class="hidden" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Active Snooze Banner -->
+    <div id="snoozeBanner" class="snooze-banner hidden" role="status">
+      <div class="snooze-text">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <span>یادآوری مجدد تا <strong id="snoozeTimerText">۰۵:۰۰</strong></span>
+      </div>
+      <button id="cancelSnoozeBtn" class="snooze-cancel" type="button">لغو</button>
+    </div>
+
+    <main class="main-content">
+      <!-- TAB 1: MONITOR -->
+      <section id="tabMonitor" class="tab-panel active" aria-label="پایش هوشمند">
+        <!-- Profile Selector -->
+        <div id="monitorProfiles" class="profile-row" role="tablist" aria-label="انتخاب پروفایل مکان"></div>
+
+        <!-- Central Arm Stage -->
+        <div id="armStage" class="card arm-stage">
+          <div id="statusPill" class="status-pill">
+            <span class="status-dot"></span>
+            <span id="statusText">آماده پایش</span>
+          </div>
+
+          <div class="arm-orb-wrap">
+            <svg class="arm-ring-svg" viewBox="0 0 200 200" aria-hidden="true">
+              <circle class="ring-track" cx="100" cy="100" r="90"/>
+              <circle id="ringProgress" class="ring-progress" cx="100" cy="100" r="90"/>
+            </svg>
+            <div class="arm-orb-pulse" aria-hidden="true"></div>
+            <button id="armBtn" class="arm-btn" type="button" aria-pressed="false">
+              <svg id="armBtnIcon" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
+                <line x1="12" y1="2" x2="12" y2="12"/>
+              </svg>
+              <span id="armBtnLabel" class="arm-btn-label">فعال‌سازی پایش</span>
+              <span id="armBtnSub" class="arm-btn-sub">هنگام نشستن بزنید</span>
+            </button>
+          </div>
+
+          <p id="armHint" class="arm-hint">
+            وقتی پشت میز نشستید دکمه را بزنید تا حالت ثابت گوشی کالیبره شود.
+          </p>
+
+          <div class="badges-row">
+            <span id="sensorBadge" class="mini-badge">سنسور: در انتظار</span>
+            <span id="wakeBadge" class="mini-badge">صفحه بیدار: غیرفعال</span>
+          </div>
+        </div>
+
+        <!-- Live Motion Sensor Card -->
+        <div class="card">
+          <div class="meter-header">
+            <span style="font-weight:700; display:inline-flex; align-items:center; gap:6px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+              شدت حرکت لحظه‌ای (Δ شتاب)
+            </span>
+            <span id="deltaReadout" class="meter-value">۰.۰۰ m/s²</span>
+          </div>
+
+          <div class="meter-track" aria-hidden="true">
+            <div id="meterFill" class="meter-fill"></div>
+            <div id="meterThreshold" class="meter-threshold"></div>
+          </div>
+
+          <div class="meter-meta">
+            <span>آستانه: <strong id="thresholdReadout">۱.۸ m/s²</strong></span>
+            <span class="window-dots" title="پنجره حرکت پیوسته ۱.۲ ثانیه‌ای">
+              <span>تأیید حرکت:</span>
+              <span class="window-dot" data-dot="0"></span>
+              <span class="window-dot" data-dot="1"></span>
+              <span class="window-dot" data-dot="2"></span>
+              <span class="window-dot" data-dot="3"></span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Sensitivity Quick Selector -->
+        <div class="card">
+          <div class="card-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
+              <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
+              <line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>
+            </svg>
+            حساسیت تشخیص بلند شدن
+          </div>
+          <div class="segmented" role="group" aria-label="حساسیت">
+            <button type="button" class="seg-btn" data-sens="low">کم</button>
+            <button type="button" class="seg-btn active" data-sens="medium">متوسط</button>
+            <button type="button" class="seg-btn" data-sens="high">زیاد</button>
+          </div>
+          <div id="sensDesc" class="sens-desc">متعادل؛ مناسب برای میز کار معمولی و جلوگیری از لرزش تایپ.</div>
+        </div>
+
+        <!-- Test Trigger Button -->
+        <button id="testTriggerBtn" class="btn-secondary" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          تست شبیه‌سازی بلند شدن
+        </button>
+      </section>
+
+      <!-- TAB 2: CHECKLIST EDITOR -->
+      <section id="tabChecklist" class="tab-panel" aria-label="مدیریت چک‌لیست">
+        <div id="editorProfiles" class="profile-row" role="tablist" aria-label="پروفایل چک‌لیست"></div>
+
+        <div class="card">
+          <div class="card-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="16"/>
+              <line x1="8" y1="12" x2="16" y2="12"/>
+            </svg>
+            افزودن وسیله جدید به «<span id="editorProfileName">میز کار</span>»
+          </div>
+
+          <form id="addItemForm" class="add-item-form">
+            <div class="add-input-row">
+              <input id="newItemInput" class="text-input" type="text" placeholder="مثلاً: کلید ماشین، پاوربانک، دفترچه..." maxlength="60" autocomplete="off">
+              <button class="btn-primary" type="submit" style="width:auto; padding:0 18px; flex-shrink:0;">افزودن</button>
+            </div>
+            <div class="add-options-row">
+              <button id="newItemCriticalBtn" class="critical-toggle-btn" type="button" aria-pressed="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+                علامت به‌عنوان مهم / حیاتی
+              </button>
+              <span id="profileItemCountText" style="font-size:0.75rem; color:var(--text-muted);">۶ مورد</span>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+            <div class="card-title" style="margin-bottom:0;">
+              آیتم‌های این پروفایل
+            </div>
+            <button id="openChecklistPreviewBtn" class="snooze-cancel" type="button" style="border-color:var(--border); color:var(--primary);">
+              نمایش چک‌لیست
+            </button>
+          </div>
+          <div id="manageList" class="manage-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SETTINGS -->
+      <section id="tabSettings" class="tab-panel" aria-label="تنظیمات">
+        <div class="card">
+          <div class="card-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            تنظیمات هشدار
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-label">
+              <span class="toggle-name">لرزش گوشی (Vibration)</span>
+              <span class="toggle-hint">روی مرورگرهای اندروید فعال است</span>
+            </div>
+            <label class="switch">
+              <input id="toggleVibrate" type="checkbox" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-label">
+              <span class="toggle-name">صدای هشدار (زنگ ملایم)</span>
+              <span class="toggle-hint">ضروری برای آیفون (Safari فاقد ویبره وب است)</span>
+            </div>
+            <label class="switch">
+              <input id="toggleSound" type="checkbox" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-label">
+              <span class="toggle-name">بیدار نگه‌داشتن صفحه (Wake Lock)</span>
+              <span class="toggle-hint">کمک به فعال ماندن سنسور هنگام پایش</span>
+            </div>
+            <label class="switch">
+              <input id="toggleWakeLock" type="checkbox" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+              <line x1="12" y1="18" x2="12.01" y2="18"/>
+            </svg>
+            نصب و راهنمای سنسورها
+          </div>
+          <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:12px;">
+            برای دسترسی سریع، این وب‌اپ را به صفحه اصلی اندروید یا آیفون اضافه کنید تا شبیه اپلیکیشن واقعی اجرا شود.
+          </p>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button id="settingsGuideBtn" class="btn-primary" type="button">باز کردن راهنمای نصب روی گوشی</button>
+            <button id="settingsTestBtn" class="btn-secondary" type="button">تست صدا و لرزش هشدار</button>
+            <button id="resetDataBtn" class="btn-ghost" type="button" style="color:var(--coral);">بازنشانی آیتم‌های پیش‌فرض</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="منوی اصلی">
+      <button class="nav-btn active" type="button" data-tab="tabMonitor">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v5l3 2"/>
+        </svg>
+        پایش
+      </button>
+      <button class="nav-btn" type="button" data-tab="tabChecklist">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+          <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+        </svg>
+        چک‌لیست
+      </button>
+      <button class="nav-btn" type="button" data-tab="tabSettings">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        تنظیمات
+      </button>
+    </nav>
+  </div>
+
+  <!-- FULL-SCREEN CHECKLIST POPUP -->
+  <div id="checklistOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+    <div class="overlay-inner">
+      <!-- Active Checklist View -->
+      <div id="popupActiveView" style="display:flex; flex-direction:column; gap:13px; flex:1;">
+        <div class="popup-header">
+          <div class="popup-alert-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+          </div>
+          <h2 id="popupTitle" class="popup-title">بلند شدی؟ یادت نره!</h2>
+          <p class="popup-sub">قبل از رفتن، وسایل «<strong id="popupProfileName">میز کار</strong>» را چک کن</p>
+        </div>
+
+        <div id="popupProfiles" class="profile-row" role="tablist" aria-label="تغییر پروفایل"></div>
+
+        <div class="popup-progress-card">
+          <div class="popup-progress-top">
+            <span id="popupProgressLabel">۰ از ۶ برداشته شد</span>
+            <span id="popupProgressPct" style="color:var(--accent);">۰٪</span>
+          </div>
+          <div class="progress-bar-track">
+            <div id="popupProgressFill" class="progress-bar-fill"></div>
+          </div>
+        </div>
+
+        <div id="popupChecklistItems" class="checklist-items"></div>
+
+        <div class="popup-footer">
+          <button id="allPickedBtn" class="btn-primary btn-success" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            همه رو برداشتم!
+          </button>
+          <button id="snoozeBtn" class="btn-secondary" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            ۵ دقیقه دیگه یادم بنداز
+          </button>
+          <button id="closeOverlayBtn" class="btn-ghost" type="button">بستن</button>
+        </div>
+      </div>
+
+      <!-- Completion State -->
+      <div id="popupDoneView" class="done-state">
+        <div class="done-circle">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <h2 style="font-size:1.45rem; font-weight:800;">عالی! هیچ‌چیز جا نموند</h2>
+        <p style="font-size:0.88rem; color:var(--text-muted); max-width:290px;">
+          تیک‌های چک‌لیست برای دفعه بعدی به‌صورت خودکار ریست شدند.
+        </p>
+        <div style="width:100%; display:flex; flex-direction:column; gap:10px; margin-top:10px;">
+          <button id="rearmNowBtn" class="btn-primary btn-success" type="button">فعال‌سازی مجدد پایش</button>
+          <button id="doneCloseBtn" class="btn-secondary" type="button">بازگشت به صفحه اصلی</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTALL GUIDE MODAL -->
+  <div id="guideModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="guideModalTitle" class="modal-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+            <line x1="12" y1="18" x2="12.01" y2="18"/>
+          </svg>
+          راهنمای نصب روی گوشی
+        </h2>
+        <button id="closeGuideBtn" class="icon-btn" type="button" aria-label="بستن راهنما">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="guide-block">
+        <h3>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+          اندروید (Google Chrome)
+        </h3>
+        <ol>
+          <li>این صفحه را در مرورگر Chrome باز کنید.</li>
+          <li>منوی سه‌نقطه (⋮) گوشه بالا را بزنید.</li>
+          <li>گزینه <strong>Add to Home screen</strong> یا <strong>Install app</strong> را انتخاب کنید.</li>
+          <li>آیکون «یادت نره» به صفحه اصلی گوشی اضافه می‌شود.</li>
+        </ol>
+      </div>
+
+      <div class="guide-block">
+        <h3>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 21h14"/></svg>
+          آیفون (Safari) و مجوز سنسور حرکت
+        </h3>
+        <ol>
+          <li>صفحه را حتماً با مرورگر <strong>Safari</strong> باز کنید.</li>
+          <li>دکمه <strong>Share</strong> (مربع و فلش رو به بالا) را بزنید.</li>
+          <li>گزینه <strong>Add to Home Screen</strong> را انتخاب و تایید کنید.</li>
+          <li>هنگام زدن دکمه «فعال‌سازی پایش»، پیام اجازه سنسور حرکت را <strong>Allow</strong> بزنید. (اگر قبلاً رد کردید: Settings ← Safari ← Motion &amp; Orientation Access)</li>
+        </ol>
+      </div>
+
+      <div class="guide-block warn">
+        <h3>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          نکته مهم درباره محدودیت مرورگرها
+        </h3>
+        <p>
+          مرورگرهای موبایل تنها وقتی صفحه <strong>باز و روشن</strong> است به سنسور حرکت دسترسی مداوم دارند (ویژگی Wake Lock به روشن ماندن صفحه کمک می‌کند). اگر نیاز به پایش دائمی زمانی دارید که گوشی <strong>قفل و داخل جیب</strong> است، یک اپلیکیشن بومی اندروید (APK) یا iOS لازم می‌شود. همچنین روی آیفون چون ویبره وب پشتیبانی نمی‌شود، گزینه «صدای هشدار» را روشن نگه دارید.
+        </p>
+      </div>
+
+      <button id="guideGotItBtn" class="btn-primary" type="button" style="margin-top:6px;">متوجه شدم</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toastMsg"></span>
+    <button id="toastUndoBtn" class="toast-undo hidden" type="button">بازگردانی</button>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'yadet_nare_state_v1';
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 90; // 565.48
+      const CALIBRATION_MS = 2000;
+      const WINDOW_MS = 1200;
+      const COOLDOWN_AFTER_TRIGGER_MS = 15000;
+      const SNOOZE_DURATION_MS = 5 * 60 * 1000;
+
+      const SENSITIVITY_CONFIG = {
+        low: {
+          label: 'کم',
+          threshold: 2.8,
+          requiredSamples: 5,
+          desc: 'مقاوم در برابر لرزش تایپ و ضربه‌های کوچک روی میز.'
+        },
+        medium: {
+          label: 'متوسط',
+          threshold: 1.8,
+          requiredSamples: 4,
+          desc: 'متعادل؛ مناسب برای میز کار معمولی و جلوگیری از هشدار کاذب.'
+        },
+        high: {
+          label: 'زیاد',
+          threshold: 1.1,
+          requiredSamples: 3,
+          desc: 'حساس؛ مناسب برای بلند شدن آرام یا وقتی گوشی در دست است.'
+        }
+      };
+
+      const DEFAULT_PROFILES = [
+        {
+          id: 'desk',
+          name: 'میز کار',
+          items: [
+            { id: 'd1', title: 'کلید', critical: true, checked: false },
+            { id: 'd2', title: 'کیف پول', critical: true, checked: false },
+            { id: 'd3', title: 'شارژر / پاوربانک', critical: false, checked: false },
+            { id: 'd4', title: 'هندزفری', critical: false, checked: false },
+            { id: 'd5', title: 'کارت شناسایی / مدارک', critical: true, checked: false },
+            { id: 'd6', title: 'بطری آب / عینک', critical: false, checked: false }
+          ]
+        },
+        {
+          id: 'cafe',
+          name: 'کافه / بیرون',
+          items: [
+            { id: 'c1', title: 'کیف پول', critical: true, checked: false },
+            { id: 'c2', title: 'کلید', critical: true, checked: false },
+            { id: 'c3', title: 'شارژر و کابل گوشی', critical: false, checked: false },
+            { id: 'c4', title: 'هندزفری', critical: false, checked: false },
+            { id: 'c5', title: 'عینک آفتابی', critical: false, checked: false },
+            { id: 'c6', title: 'کارت بانکی / مدارک', critical: true, checked: false }
+          ]
+        },
+        {
+          id: 'home',
+          name: 'خانه',
+          items: [
+            { id: 'h1', title: 'کلید خانه', critical: true, checked: false },
+            { id: 'h2', title: 'کیف پول و کارت‌ها', critical: true, checked: false },
+            { id: 'h3', title: 'گوشی و پاوربانک', critical: false, checked: false },
+            { id: 'h4', title: 'هندزفری', critical: false, checked: false },
+            { id: 'h5', title: 'کارت شناسایی / مدارک', critical: true, checked: false },
+            { id: 'h6', title: 'بطری آب / عینک', critical: false, checked: false }
+          ]
+        }
+      ];
+
+      function cloneDefaults() {
+        return JSON.parse(JSON.stringify(DEFAULT_PROFILES));
+      }
+
+      const defaultState = {
+        activeProfileId: 'desk',
+        profiles: cloneDefaults(),
+        sensitivity: 'medium',
+        vibrateEnabled: true,
+        soundEnabled: true,
+        wakeLockEnabled: true,
+        theme: 'dark'
+      };
+
+      let state = loadState();
+      let newItemCritical = false;
+      let lastDeletedItem = null;
+      let toastTimer = null;
+
+      // Sensor & Monitoring Runtime State
+      let monitorMode = 'idle'; // 'idle' | 'calibrating' | 'armed'
+      let motionListenerAttached = false;
+      let calibrationSamples = [];
+      let calibrationStartTime = 0;
+      let calibrationTimer = null;
+      let baselineVec = { x: 0, y: 0, z: 9.81 };
+      let motionHits = []; // timestamps of samples above threshold
+      let lastTriggerTime = 0;
+      let wakeLockSentinel = null;
+      let audioCtx = null;
+      let snoozeTimeout = null;
+      let snoozeInterval = null;
+      let snoozeEndTime = 0;
+
+      // DOM References
+      const els = {
+        html: document.documentElement,
+        openGuideBtn: document.getElementById('openGuideBtn'),
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        themeIconSun: document.getElementById('themeIconSun'),
+        themeIconMoon: document.getElementById('themeIconMoon'),
+        snoozeBanner: document.getElementById('snoozeBanner'),
+        snoozeTimerText: document.getElementById('snoozeTimerText'),
+        cancelSnoozeBtn: document.getElementById('cancelSnoozeBtn'),
+        monitorProfiles: document.getElementById('monitorProfiles'),
+        editorProfiles: document.getElementById('editorProfiles'),
+        popupProfiles: document.getElementById('popupProfiles'),
+        armStage: document.getElementById('armStage'),
+        statusText: document.getElementById('statusText'),
+        ringProgress: document.getElementById('ringProgress'),
+        armBtn: document.getElementById('armBtn'),
+        armBtnLabel: document.getElementById('armBtnLabel'),
+        armBtnSub: document.getElementById('armBtnSub'),
+        armHint: document.getElementById('armHint'),
+        sensorBadge: document.getElementById('sensorBadge'),
+        wakeBadge: document.getElementById('wakeBadge'),
+        deltaReadout: document.getElementById('deltaReadout'),
+        meterFill: document.getElementById('meterFill'),
+        meterThreshold: document.getElementById('meterThreshold'),
+        thresholdReadout: document.getElementById('thresholdReadout'),
+        windowDots: Array.from(document.querySelectorAll('.window-dot')),
+        sensBtns: Array.from(document.querySelectorAll('.seg-btn')),
+        sensDesc: document.getElementById('sensDesc'),
+        testTriggerBtn: document.getElementById('testTriggerBtn'),
+        editorProfileName: document.getElementById('editorProfileName'),
+        addItemForm: document.getElementById('addItemForm'),
+        newItemInput: document.getElementById('newItemInput'),
+        newItemCriticalBtn: document.getElementById('newItemCriticalBtn'),
+        profileItemCountText: document.getElementById('profileItemCountText'),
+        openChecklistPreviewBtn: document.getElementById('openChecklistPreviewBtn'),
+        manageList: document.getElementById('manageList'),
+        toggleVibrate: document.getElementById('toggleVibrate'),
+        toggleSound: document.getElementById('toggleSound'),
+        toggleWakeLock: document.getElementById('toggleWakeLock'),
+        settingsGuideBtn: document.getElementById('settingsGuideBtn'),
+        settingsTestBtn: document.getElementById('settingsTestBtn'),
+        resetDataBtn: document.getElementById('resetDataBtn'),
+        navBtns: Array.from(document.querySelectorAll('.nav-btn')),
+        tabPanels: Array.from(document.querySelectorAll('.tab-panel')),
+        checklistOverlay: document.getElementById('checklistOverlay'),
+        popupActiveView: document.getElementById('popupActiveView'),
+        popupDoneView: document.getElementById('popupDoneView'),
+        popupProfileName: document.getElementById('popupProfileName'),
+        popupProgressLabel: document.getElementById('popupProgressLabel'),
+        popupProgressPct: document.getElementById('popupProgressPct'),
+        popupProgressFill: document.getElementById('popupProgressFill'),
+        popupChecklistItems: document.getElementById('popupChecklistItems'),
+        allPickedBtn: document.getElementById('allPickedBtn'),
+        snoozeBtn: document.getElementById('snoozeBtn'),
+        closeOverlayBtn: document.getElementById('closeOverlayBtn'),
+        rearmNowBtn: document.getElementById('rearmNowBtn'),
+        doneCloseBtn: document.getElementById('doneCloseBtn'),
+        guideModal: document.getElementById('guideModal'),
+        closeGuideBtn: document.getElementById('closeGuideBtn'),
+        guideGotItBtn: document.getElementById('guideGotItBtn'),
+        toast: document.getElementById('toast'),
+        toastMsg: document.getElementById('toastMsg'),
+        toastUndoBtn: document.getElementById('toastUndoBtn')
+      };
+
+      function toFa(val) {
+        return String(val).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...defaultState, profiles: cloneDefaults() };
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.profiles) || parsed.profiles.length === 0) {
+            return { ...defaultState, profiles: cloneDefaults() };
+          }
+          return {
+            activeProfileId: parsed.activeProfileId || parsed.profiles[0].id,
+            profiles: parsed.profiles,
+            sensitivity: SENSITIVITY_CONFIG[parsed.sensitivity] ? parsed.sensitivity : 'medium',
+            vibrateEnabled: parsed.vibrateEnabled !== false,
+            soundEnabled: parsed.soundEnabled !== false,
+            wakeLockEnabled: parsed.wakeLockEnabled !== false,
+            theme: parsed.theme === 'light' ? 'light' : 'dark'
+          };
+        } catch (err) {
+          return { ...defaultState, profiles: cloneDefaults() };
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage quota/private mode errors
+        }
+      }
+
+      function getActiveProfile() {
+        return state.profiles.find(p => p.id === state.activeProfileId) || state.profiles[0];
+      }
+
+      function showToast(message, showUndo = false) {
+        clearTimeout(toastTimer);
+        els.toastMsg.textContent = message;
+        els.toastUndoBtn.classList.toggle('hidden', !showUndo);
+        els.toast.classList.add('show');
+        toastTimer = setTimeout(() => {
+          els.toast.classList.remove('show');
+        }, showUndo ? 4200 : 2600);
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, ch => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        })[ch]);
+      }
+
+      /* Theme */
+      function applyTheme() {
+        els.html.setAttribute('data-theme', state.theme);
+        const isLight = state.theme === 'light';
+        els.themeIconSun.classList.toggle('hidden', isLight);
+        els.themeIconMoon.classList.toggle('hidden', !isLight);
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', isLight ? '#f1f5f9' : '#0b1120');
+      }
+
+      /* Audio (Web Audio API Chime — crucial fallback for iPhone Safari) */
+      function ensureAudioContext() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+          return audioCtx;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function playAlertChime() {
+        if (!state.soundEnabled) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          const notes = [523.25, 659.25, 783.99]; // C5, E5, G5 pleasant warm triad
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.13);
+            gain.gain.setValueAtTime(0.0001, now + idx * 0.13);
+            gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.13 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.13 + 0.45);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.13);
+            osc.stop(now + idx * 0.13 + 0.48);
+          });
+        } catch (err) {
+          // Ignore audio playback errors
+        }
+      }
+
+      function playSuccessChime() {
+        if (!state.soundEnabled) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          const notes = [587.33, 880]; // D5 -> A5
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+            gain.gain.setValueAtTime(0.0001, now + idx * 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.1 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.1 + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.1);
+            osc.stop(now + idx * 0.1 + 0.38);
+          });
+        } catch (err) {}
+      }
+
+      function triggerVibration(pattern = [180, 90, 220, 90, 300]) {
+        if (!state.vibrateEnabled) return;
+        try {
+          if (navigator.vibrate) {
+            navigator.vibrate(pattern);
+          }
+        } catch (err) {}
+      }
+
+      /* Screen Wake Lock */
+      async function requestWakeLock() {
+        if (!state.wakeLockEnabled) {
+          updateWakeBadge('off');
+          return;
+        }
+        if (!('wakeLock' in navigator)) {
+          updateWakeBadge('unsupported');
+          return;
+        }
+        try {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+          wakeLockSentinel.addEventListener('release', () => {
+            wakeLockSentinel = null;
+            if (monitorMode === 'idle') updateWakeBadge('off');
+          });
+          updateWakeBadge('active');
+        } catch (err) {
+          updateWakeBadge('blocked');
+        }
+      }
+
+      async function releaseWakeLock() {
+        if (wakeLockSentinel) {
+          try {
+            await wakeLockSentinel.release();
+          } catch (err) {}
+          wakeLockSentinel = null;
+        }
+        updateWakeBadge('off');
+      }
+
+      function updateWakeBadge(status) {
+        els.wakeBadge.classList.remove('ok', 'warn');
+        if (status === 'active') {
+          els.wakeBadge.textContent = 'صفحه بیدار: فعال';
+          els.wakeBadge.classList.add('ok');
+        } else if (status === 'unsupported') {
+          els.wakeBadge.textContent = 'صفحه بیدار: پشتیبانی نمی‌شود';
+          els.wakeBadge.classList.add('warn');
+        } else if (status === 'blocked') {
+          els.wakeBadge.textContent = 'صفحه بیدار: محدود شده';
+          els.wakeBadge.classList.add('warn');
+        } else {
+          els.wakeBadge.textContent = 'صفحه بیدار: غیرفعال';
+        }
+      }
+
+      function updateSensorBadge(label, tone = '') {
+        els.sensorBadge.classList.remove('ok', 'warn');
+        els.sensorBadge.textContent = label;
+        if (tone) els.sensorBadge.classList.add(tone);
+      }
+
+      /* Motion Detection Logic */
+      function setRingProgress(fraction) {
+        const clamped = Math.max(0, Math.min(1, fraction));
+        els.ringProgress.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - clamped));
+      }
+
+      function updateMeterUI(deltaVal) {
+        const cfg = SENSITIVITY_CONFIG[state.sensitivity];
+        const maxScale = Math.max(cfg.threshold * 2, 5);
+        const pct = Math.max(0, Math.min(100, (deltaVal / maxScale) * 100));
+        const thresholdPct = Math.max(10, Math.min(90, (cfg.threshold / maxScale) * 100));
+
+        els.deltaReadout.textContent = `${toFa(deltaVal.toFixed(2))} m/s²`;
+        els.meterFill.style.width = `${pct}%`;
+        els.meterFill.classList.toggle('hot', deltaVal >= cfg.threshold);
+        // RTL bar grows from right to left, so threshold position uses `right`
+        els.meterThreshold.style.right = `${thresholdPct}%`;
+        els.thresholdReadout.textContent = `${toFa(cfg.threshold.toFixed(1))} m/s²`;
+
+        const activeDots = motionHits.length;
+        els.windowDots.forEach((dot, idx) => {
+          dot.classList.toggle('filled', idx < Math.min(activeDots, els.windowDots.length));
+        });
+      }
+
+      function handleMotionEvent(event) {
+        const acc = event.accelerationIncludingGravity;
+        if (!acc || (acc.x === null && acc.y === null && acc.z === null)) return;
+
+        const x = Number(acc.x) || 0;
+        const y = Number(acc.y) || 0;
+        const z = Number(acc.z) || 0;
+
+        if (monitorMode === 'calibrating') {
+          calibrationSamples.push({ x, y, z });
+          return;
+        }
+
+        if (monitorMode !== 'armed') return;
+
+        const deltaVec = Math.hypot(x - baselineVec.x, y - baselineVec.y, z - baselineVec.z);
+        const linAcc = event.acceleration;
+        const linMag = linAcc
+          ? Math.hypot(Number(linAcc.x) || 0, Number(linAcc.y) || 0, Number(linAcc.z) || 0)
+          : 0;
+        const effectiveDelta = Math.max(deltaVec, linMag);
+
+        const cfg = SENSITIVITY_CONFIG[state.sensitivity];
+        const now = Date.now();
+
+        // Drift compensation when phone is resting quietly
+        if (effectiveDelta < cfg.threshold * 0.35) {
+          baselineVec.x += (x - baselineVec.x) * 0.03;
+          baselineVec.y += (y - baselineVec.y) * 0.03;
+          baselineVec.z += (z - baselineVec.z) * 0.03;
+        }
+
+        // Sliding window filter (sustained movement within ~1.2s)
+        motionHits = motionHits.filter(ts => now - ts <= WINDOW_MS);
+        if (effectiveDelta >= cfg.threshold) {
+          motionHits.push(now);
+        }
+
+        updateMeterUI(effectiveDelta);
+
+        // Cooldown guard & sustained trigger condition
+        if (
+          motionHits.length >= cfg.requiredSamples &&
+          now - lastTriggerTime > COOLDOWN_AFTER_TRIGGER_MS
+        ) {
+          lastTriggerTime = now;
+          triggerStandUpAlert(false);
+        }
+      }
+
+      function attachMotionListener() {
+        if (motionListenerAttached) return;
+        window.addEventListener('devicemotion', handleMotionEvent, { passive: true });
+        motionListenerAttached = true;
+      }
+
+      function detachMotionListener() {
+        if (!motionListenerAttached) return;
+        window.removeEventListener('devicemotion', handleMotionEvent);
+        motionListenerAttached = false;
+      }
+
+      async function requestMotionPermissionIfNeeded() {
+        if (typeof window.DeviceMotionEvent === 'undefined') {
+          return 'unsupported';
+        }
+        if (typeof window.DeviceMotionEvent.requestPermission === 'function') {
+          try {
+            const res = await window.DeviceMotionEvent.requestPermission();
+            return res === 'granted' ? 'granted' : 'denied';
+          } catch (err) {
+            return 'denied';
+          }
+        }
+        return 'granted';
+      }
+
+      async function startArming() {
+        ensureAudioContext();
+        clearSnooze();
+
+        const perm = await requestMotionPermissionIfNeeded();
+        if (perm === 'denied') {
+          updateSensorBadge('سنسور: دسترسی رد شد', 'warn');
+          showToast('مجوز سنسور حرکت داده نشد. از تنظیمات Safari فعال کنید.');
+          return;
+        }
+
+        if (perm === 'unsupported') {
+          updateSensorBadge('حالت شبیه‌سازی (بدون سنسور)', 'warn');
+        } else {
+          updateSensorBadge('سنسور حرکت: متصل', 'ok');
+          attachMotionListener();
+        }
+
+        await requestWakeLock();
+
+        monitorMode = 'calibrating';
+        calibrationSamples = [];
+        motionHits = [];
+        calibrationStartTime = Date.now();
+        updateArmStageUI();
+
+        clearInterval(calibrationTimer);
+        calibrationTimer = setInterval(() => {
+          const elapsed = Date.now() - calibrationStartTime;
+          const progress = Math.min(1, elapsed / CALIBRATION_MS);
+          setRingProgress(progress);
+
+          if (elapsed >= CALIBRATION_MS) {
+            clearInterval(calibrationTimer);
+            calibrationTimer = null;
+
+            if (calibrationSamples.length > 0) {
+              const sum = calibrationSamples.reduce(
+                (acc, s) => ({ x: acc.x + s.x, y: acc.y + s.y, z: acc.z + s.z }),
+                { x: 0, y: 0, z: 0 }
+              );
+              const n = calibrationSamples.length;
+              baselineVec = { x: sum.x / n, y: sum.y / n, z: sum.z / n };
+              updateSensorBadge(`کالیبره شد (${toFa(n)} نمونه)`, 'ok');
+            } else {
+              updateSensorBadge('حالت آماده / تست دستی', 'warn');
+            }
+
+            monitorMode = 'armed';
+            motionHits = [];
+            updateArmStageUI();
+          }
+        }, 60);
+      }
+
+      function stopArming() {
+        clearInterval(calibrationTimer);
+        calibrationTimer = null;
+        monitorMode = 'idle';
+        motionHits = [];
+        detachMotionListener();
+        releaseWakeLock();
+        setRingProgress(0);
+        updateMeterUI(0);
+        updateSensorBadge('سنسور: در انتظار', '');
+        updateArmStageUI();
+      }
+
+      function updateArmStageUI() {
+        els.armStage.classList.remove('calibrating', 'armed', 'triggered');
+        els.armBtn.setAttribute('aria-pressed', monitorMode !== 'idle' ? 'true' : 'false');
+
+        if (monitorMode === 'calibrating') {
+          els.armStage.classList.add('calibrating');
+          els.statusText.textContent = 'کالیبراسیون حالت ثابت...';
+          els.armBtnLabel.textContent = 'در حال کالیبره';
+          els.armBtnSub.textContent = 'گوشی را ثابت نگه دارید';
+          els.armHint.textContent = '۲ ثانیه صبر کنید تا وضعیت سکون میز/صندلی ثبت شود.';
+        } else if (monitorMode === 'armed') {
+          els.armStage.classList.add('armed');
+          els.statusText.textContent = 'در حال پایش هوشمند';
+          els.armBtnLabel.textContent = 'پایش فعال است';
+          els.armBtnSub.textContent = 'برای توقف لمس کنید';
+          els.armHint.textContent = 'با بلند شدن از میز، هشدار و چک‌لیست به‌صورت خودکار باز می‌شود.';
+        } else {
+          els.statusText.textContent = 'آماده پایش';
+          els.armBtnLabel.textContent = 'فعال‌سازی پایش';
+          els.armBtnSub.textContent = 'هنگام نشستن بزنید';
+          els.armHint.textContent = 'وقتی پشت میز نشستید دکمه را بزنید تا حالت ثابت گوشی کالیبره شود.';
+        }
+      }
+
+      /* Trigger & Popup Checklist */
+      function triggerStandUpAlert(isTest = false) {
+        if (!isTest) {
+          stopArming();
+        }
+        els.armStage.classList.add('triggered');
+        triggerVibration();
+        playAlertChime();
+        openChecklistPopup();
+      }
+
+      function openChecklistPopup() {
+        els.popupActiveView.style.display = 'flex';
+        els.popupDoneView.classList.remove('open');
+        renderPopupChecklist();
+        els.checklistOverlay.classList.add('open');
+      }
+
+      function closeChecklistPopup() {
+        els.checklistOverlay.classList.remove('open');
+        els.armStage.classList.remove('triggered');
+      }
+
+      function renderPopupChecklist() {
+        const profile = getActiveProfile();
+        els.popupProfileName.textContent = profile.name;
+
+        const total = profile.items.length;
+        const checkedCount = profile.items.filter(i => i.checked).length;
+        const pct = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
+
+        els.popupProgressLabel.textContent = `${toFa(checkedCount)} از ${toFa(total)} برداشته شد`;
+        els.popupProgressPct.textContent = `${toFa(pct)}٪`;
+        els.popupProgressFill.style.width = `${pct}%`;
+
+        if (total === 0) {
+          els.popupChecklistItems.innerHTML = '<div class="empty-msg">هنوز آیتمی در این پروفایل نیست. از تب «چک‌لیست» اضافه کنید.</div>';
+          return;
+        }
+
+        // Show critical items first in the popup
+        const sorted = [...profile.items].sort((a, b) => Number(b.critical) - Number(a.critical));
+
+        els.popupChecklistItems.innerHTML = sorted.map(item => `
+          <button type="button" class="check-card ${item.checked ? 'checked' : ''} ${item.critical ? 'critical' : ''}" data-check-id="${escapeHtml(item.id)}" aria-pressed="${item.checked}">
+            <span class="check-box" aria-hidden="true">
+              ${item.checked ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+            </span>
+            <span class="check-label">${escapeHtml(item.title)}</span>
+            ${item.critical ? '<span class="critical-tag">★ مهم</span>' : ''}
+          </button>
+        `).join('');
+
+        els.popupChecklistItems.querySelectorAll('.check-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-check-id');
+            const target = profile.items.find(i => i.id === id);
+            if (!target) return;
+            target.checked = !target.checked;
+            if (target.checked && state.vibrateEnabled && navigator.vibrate) {
+              try { navigator.vibrate(25); } catch (e) {}
+            }
+            saveState();
+            renderPopupChecklist();
+            if (profile.items.every(i => i.checked) && profile.items.length > 0) {
+              completeAllChecklist();
+            }
+          });
+        });
+      }
+
+      function completeAllChecklist() {
+        const profile = getActiveProfile();
+        profile.items.forEach(item => { item.checked = false; });
+        saveState();
+        playSuccessChime();
+        els.popupActiveView.style.display = 'none';
+        els.popupDoneView.classList.add('open');
+        renderProfiles();
+      }
+
+      /* Snooze */
+      function startSnooze() {
+        clearSnooze();
+        closeChecklistPopup();
+        stopArming();
+        snoozeEndTime = Date.now() + SNOOZE_DURATION_MS;
+        els.snoozeBanner.classList.remove('hidden');
+        updateSnoozeDisplay();
+
+        snoozeInterval = setInterval(updateSnoozeDisplay, 1000);
+        snoozeTimeout = setTimeout(() => {
+          clearSnooze();
+          triggerStandUpAlert(true);
+        }, SNOOZE_DURATION_MS);
+
+        showToast('یادآوری ۵ دقیقه دیگر دوباره فعال می‌شود.');
+      }
+
+      function updateSnoozeDisplay() {
+        const remainSec = Math.max(0, Math.ceil((snoozeEndTime - Date.now()) / 1000));
+        const mins = String(Math.floor(remainSec / 60)).padStart(2, '0');
+        const secs = String(remainSec % 60).padStart(2, '0');
+        els.snoozeTimerText.textContent = toFa(`${mins}:${secs}`);
+      }
+
+      function clearSnooze() {
+        clearTimeout(snoozeTimeout);
+        clearInterval(snoozeInterval);
+        snoozeTimeout = null;
+        snoozeInterval = null;
+        snoozeEndTime = 0;
+        els.snoozeBanner.classList.add('hidden');
+      }
+
+      /* Rendering Profiles & Checklist Editor */
+      function renderProfileRow(container, onSelect) {
+        container.innerHTML = state.profiles.map(p => `
+          <button type="button" class="profile-chip ${p.id === state.activeProfileId ? 'active' : ''}" data-profile-id="${escapeHtml(p.id)}" role="tab" aria-selected="${p.id === state.activeProfileId}">
+            <span>${escapeHtml(p.name)}</span>
+            <span class="profile-count">${toFa(p.items.length)}</span>
+          </button>
+        `).join('');
+
+        container.querySelectorAll('.profile-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeProfileId = btn.getAttribute('data-profile-id');
+            saveState();
+            renderProfiles();
+            if (onSelect) onSelect();
+          });
+        });
+      }
+
+      function renderProfiles() {
+        renderProfileRow(els.monitorProfiles);
+        renderProfileRow(els.editorProfiles);
+        renderProfileRow(els.popupProfiles, renderPopupChecklist);
+        renderEditorList();
+      }
+
+      function renderEditorList() {
+        const profile = getActiveProfile();
+        els.editorProfileName.textContent = profile.name;
+        els.profileItemCountText.textContent = `${toFa(profile.items.length)} مورد`;
+
+        if (profile.items.length === 0) {
+          els.manageList.innerHTML = '<div class="empty-msg">این پروفایل خالی است. اولین آیتم را از بالا اضافه کنید.</div>';
+          return;
+        }
+
+        els.manageList.innerHTML = profile.items.map(item => `
+          <div class="manage-item ${item.critical ? 'is-critical' : ''}">
+            <div class="manage-item-info">
+              <span class="manage-item-title">${escapeHtml(item.title)}</span>
+              ${item.critical ? '<span class="critical-tag">مهم</span>' : ''}
+            </div>
+            <div class="manage-item-actions">
+              <button type="button" class="small-icon-btn ${item.critical ? 'star-active' : ''}" data-action="star" data-item-id="${escapeHtml(item.id)}" title="مهم / حیاتی">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="${item.critical ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+              </button>
+              <button type="button" class="small-icon-btn danger" data-action="delete" data-item-id="${escapeHtml(item.id)}" title="حذف آیتم">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6"/>
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                  <path d="M10 11v6M14 11v6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        els.manageList.querySelectorAll('button[data-action]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const action = btn.getAttribute('data-action');
+            const id = btn.getAttribute('data-item-id');
+            const idx = profile.items.findIndex(i => i.id === id);
+            if (idx === -1) return;
+
+            if (action === 'star') {
+              profile.items[idx].critical = !profile.items[idx].critical;
+              saveState();
+              renderEditorList();
+            } else if (action === 'delete') {
+              const removed = profile.items.splice(idx, 1)[0];
+              lastDeletedItem = { profileId: profile.id, item: removed, index: idx };
+              saveState();
+              renderProfiles();
+              showToast(`«${removed.title}» حذف شد.`, true);
+            }
+          });
+        });
+      }
+
+      function renderSensitivity() {
+        const cfg = SENSITIVITY_CONFIG[state.sensitivity];
+        els.sensBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-sens') === state.sensitivity);
+        });
+        els.sensDesc.textContent = cfg.desc;
+        updateMeterUI(0);
+      }
+
+      function renderSettingsToggles() {
+        els.toggleVibrate.checked = state.vibrateEnabled;
+        els.toggleSound.checked = state.soundEnabled;
+        els.toggleWakeLock.checked = state.wakeLockEnabled;
+      }
+
+      /* Navigation */
+      function switchTab(tabId) {
+        els.navBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
+        });
+        els.tabPanels.forEach(panel => {
+          panel.classList.toggle('active', panel.id === tabId);
+        });
+      }
+
+      /* Guide Modal */
+      function openGuide() {
+        els.guideModal.classList.add('open');
+      }
+
+      function closeGuide() {
+        els.guideModal.classList.remove('open');
+      }
+
+      /* Event Bindings */
+      els.themeToggleBtn.addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyTheme();
+      });
+
+      els.openGuideBtn.addEventListener('click', openGuide);
+      els.settingsGuideBtn.addEventListener('click', openGuide);
+      els.closeGuideBtn.addEventListener('click', closeGuide);
+      els.guideGotItBtn.addEventListener('click', closeGuide);
+      els.guideModal.addEventListener('click', e => {
+        if (e.target === els.guideModal) closeGuide();
+      });
+
+      els.armBtn.addEventListener('click', () => {
+        if (monitorMode === 'idle') {
+          startArming();
+        } else {
+          stopArming();
+          showToast('پایش متوقف شد.');
+        }
+      });
+
+      els.testTriggerBtn.addEventListener('click', () => {
+        ensureAudioContext();
+        triggerStandUpAlert(true);
+      });
+
+      els.settingsTestBtn.addEventListener('click', () => {
+        ensureAudioContext();
+        triggerVibration();
+        playAlertChime();
+        showToast('تست صدا و لرزش انجام شد.');
+      });
+
+      els.sensBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-sens');
+          if (!SENSITIVITY_CONFIG[val]) return;
+          state.sensitivity = val;
+          saveState();
+          renderSensitivity();
+        });
+      });
+
+      els.navBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      els.newItemCriticalBtn.addEventListener('click', () => {
+        newItemCritical = !newItemCritical;
+        els.newItemCriticalBtn.classList.toggle('active', newItemCritical);
+        els.newItemCriticalBtn.setAttribute('aria-pressed', String(newItemCritical));
+      });
+
+      els.addItemForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const title = els.newItemInput.value.trim();
+        if (!title) {
+          els.newItemInput.focus();
+          return;
+        }
+        const profile = getActiveProfile();
+        profile.items.push({
+          id: 'it_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+          title,
+          critical: newItemCritical,
+          checked: false
+        });
+        els.newItemInput.value = '';
+        newItemCritical = false;
+        els.newItemCriticalBtn.classList.remove('active');
+        els.newItemCriticalBtn.setAttribute('aria-pressed', 'false');
+        saveState();
+        renderProfiles();
+        showToast(`«${title}» اضافه شد.`);
+      });
+
+      els.openChecklistPreviewBtn.addEventListener('click', openChecklistPopup);
+      els.allPickedBtn.addEventListener('click', completeAllChecklist);
+      els.snoozeBtn.addEventListener('click', startSnooze);
+      els.cancelSnoozeBtn.addEventListener('click', () => {
+        clearSnooze();
+        showToast('یادآوری مجدد لغو شد.');
+      });
+      els.closeOverlayBtn.addEventListener('click', closeChecklistPopup);
+      els.doneCloseBtn.addEventListener('click', closeChecklistPopup);
+      els.rearmNowBtn.addEventListener('click', () => {
+        closeChecklistPopup();
+        switchTab('tabMonitor');
+        startArming();
+      });
+
+      els.toggleVibrate.addEventListener('change', () => {
+        state.vibrateEnabled = els.toggleVibrate.checked;
+        saveState();
+      });
+
+      els.toggleSound.addEventListener('change', () => {
+        state.soundEnabled = els.toggleSound.checked;
+        if (state.soundEnabled) ensureAudioContext();
+        saveState();
+      });
+
+      els.toggleWakeLock.addEventListener('change', () => {
+        state.wakeLockEnabled = els.toggleWakeLock.checked;
+        saveState();
+        if (!state.wakeLockEnabled) {
+          releaseWakeLock();
+        } else if (monitorMode === 'armed' || monitorMode === 'calibrating') {
+          requestWakeLock();
+        }
+      });
+
+      els.resetDataBtn.addEventListener('click', () => {
+        state.profiles = cloneDefaults();
+        state.activeProfileId = 'desk';
+        saveState();
+        renderProfiles();
+        showToast('چک‌لیست‌های پیش‌فرض بازیابی شدند.');
+      });
+
+      els.toastUndoBtn.addEventListener('click', () => {
+        if (!lastDeletedItem) return;
+        const targetProfile = state.profiles.find(p => p.id === lastDeletedItem.profileId);
+        if (targetProfile) {
+          const insertAt = Math.min(lastDeletedItem.index, targetProfile.items.length);
+          targetProfile.items.splice(insertAt, 0, lastDeletedItem.item);
+          saveState();
+          renderProfiles();
+          showToast(`«${lastDeletedItem.item.title}» بازگردانده شد.`);
+        }
+        lastDeletedItem = null;
+      });
+
+      // Re-acquire Wake Lock when returning to the tab while armed
+      document.addEventListener('visibilitychange', () => {
+        if (
+          document.visibilityState === 'visible' &&
+          (monitorMode === 'armed' || monitorMode === 'calibrating') &&
+          state.wakeLockEnabled
+        ) {
+          requestWakeLock();
+        }
+      });
+
+      // Initialize UI
+      applyTheme();
+      renderSettingsToggles();
+      renderSensitivity();
+      renderProfiles();
+      updateArmStageUI();
+      setRingProgress(0);
+    })();
+  </script>
+</body>
+</html>
