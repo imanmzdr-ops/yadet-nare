@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="یادت نره">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="55%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="checkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded App Tile Background -->
+  <rect width="512" height="512" rx="116" fill="#0b1120"/>
+  <rect x="28" y="28" width="456" height="456" rx="96" fill="url(#bgGrad)" opacity="0.16"/>
+  <rect x="28" y="28" width="456" height="456" rx="96" fill="none" stroke="url(#bgGrad)" stroke-width="10"/>
+
+  <!-- Checklist Card Motif -->
+  <path d="M150 132h176a36 36 0 0 1 36 36v208a36 36 0 0 1-36 36H150a36 36 0 0 1-36-36V168a36 36 0 0 1 36-36z"
+        fill="#121c33" stroke="#38bdf8" stroke-width="14" stroke-linejoin="round"/>
+
+  <!-- Subtle Checklist Lines -->
+  <line x1="164" y1="224" x2="296" y2="224" stroke="#64748b" stroke-width="16" stroke-linecap="round" opacity="0.55"/>
+  <line x1="164" y1="284" x2="274" y2="284" stroke="#64748b" stroke-width="16" stroke-linecap="round" opacity="0.45"/>
+  <line x1="164" y1="344" x2="246" y2="344" stroke="#64748b" stroke-width="16" stroke-linecap="round" opacity="0.35"/>
+
+  <!-- Crisp Checkmark Badge -->
+  <circle cx="348" cy="340" r="88" fill="#0b1120"/>
+  <circle cx="348" cy="340" r="74" fill="url(#checkGrad)"/>
+  <path d="M312 342l24 24 48-50" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Subtle Bell/Spark Dot (Anti-forget Cue) -->
+  <circle cx="348" cy="128" r="22" fill="#fbbf24"/>
+  <circle cx="348" cy="128" r="36" fill="none" stroke="#fbbf24" stroke-width="6" opacity="0.4"/>
+</svg>
