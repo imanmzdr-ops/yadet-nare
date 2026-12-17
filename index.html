@@ -8,6 +8,8 @@
   <meta name="apple-mobile-web-app-title" content="یادت نره">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#0b1120">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon.svg">
   <title>یادت نره — دستیار هوشمند بلند شدن از میز</title>
   <style>
     :root {
@@ -172,6 +174,51 @@
 
     .icon-btn:hover {
       border-color: var(--primary);
+    }
+
+    /* Subtle PWA Install Banner */
+    .install-banner {
+      margin: 12px 16px 0;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(99, 102, 241, 0.14));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+
+    .install-banner.hidden {
+      display: none;
+    }
+
+    .install-banner-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .install-banner-btn {
+      background: linear-gradient(135deg, var(--primary-strong), var(--primary));
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px var(--primary-glow);
+    }
+
+    .install-banner-btn:active {
+      transform: scale(0.95);
     }
 
     /* Snooze Banner */
@@ -1340,6 +1387,19 @@
       </div>
     </header>
 
+    <!-- Optional In-App PWA Install Banner (shown when beforeinstallprompt fires) -->
+    <div id="installBanner" class="install-banner hidden" role="region" aria-label="نصب اپلیکیشن">
+      <div class="install-banner-text">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span>نصب اپ روی گوشی</span>
+      </div>
+      <button id="pwaInstallBtn" class="install-banner-btn" type="button">نصب سریع</button>
+    </div>
+
     <!-- Active Snooze Banner -->
     <div id="snoozeBanner" class="snooze-banner hidden" role="status">
       <div class="snooze-text">
@@ -1550,6 +1610,7 @@
             برای دسترسی سریع، این وب‌اپ را به صفحه اصلی اندروید یا آیفون اضافه کنید تا شبیه اپلیکیشن واقعی اجرا شود.
           </p>
           <div style="display:flex; flex-direction:column; gap:8px;">
+            <button id="settingsInstallBtn" class="btn-primary btn-success hidden" type="button">نصب اپ روی گوشی</button>
             <button id="settingsGuideBtn" class="btn-primary" type="button">باز کردن راهنمای نصب روی گوشی</button>
             <button id="settingsTestBtn" class="btn-secondary" type="button">تست صدا و لرزش هشدار</button>
             <button id="resetDataBtn" class="btn-ghost" type="button" style="color:var(--coral);">بازنشانی آیتم‌های پیش‌فرض</button>
@@ -1827,6 +1888,9 @@
         themeToggleBtn: document.getElementById('themeToggleBtn'),
         themeIconSun: document.getElementById('themeIconSun'),
         themeIconMoon: document.getElementById('themeIconMoon'),
+        installBanner: document.getElementById('installBanner'),
+        pwaInstallBtn: document.getElementById('pwaInstallBtn'),
+        settingsInstallBtn: document.getElementById('settingsInstallBtn'),
         snoozeBanner: document.getElementById('snoozeBanner'),
         snoozeTimerText: document.getElementById('snoozeTimerText'),
         cancelSnoozeBtn: document.getElementById('cancelSnoozeBtn'),
@@ -2652,6 +2716,49 @@
           requestWakeLock();
         }
       });
+
+      /* PWA Install Prompt & Service Worker */
+      let deferredInstallPrompt = null;
+
+      function updateInstallButtonsVisibility(show) {
+        if (els.installBanner) els.installBanner.classList.toggle('hidden', !show);
+        if (els.settingsInstallBtn) els.settingsInstallBtn.classList.toggle('hidden', !show);
+      }
+
+      async function triggerPwaInstall() {
+        if (!deferredInstallPrompt) return;
+        try {
+          deferredInstallPrompt.prompt();
+          const { outcome } = await deferredInstallPrompt.userChoice;
+          if (outcome === 'accepted') {
+            showToast('اپلیکیشن «یادت نره» با موفقیت نصب شد.');
+          }
+        } catch (err) {
+          // Ignore prompt errors
+        } finally {
+          deferredInstallPrompt = null;
+          updateInstallButtonsVisibility(false);
+        }
+      }
+
+      window.addEventListener('beforeinstallprompt', e => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        updateInstallButtonsVisibility(true);
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        updateInstallButtonsVisibility(false);
+        showToast('اپلیکیشن «یادت نره» به صفحه اصلی اضافه شد.');
+      });
+
+      if (els.pwaInstallBtn) els.pwaInstallBtn.addEventListener('click', triggerPwaInstall);
+      if (els.settingsInstallBtn) els.settingsInstallBtn.addEventListener('click', triggerPwaInstall);
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
 
       // Initialize UI
       applyTheme();
